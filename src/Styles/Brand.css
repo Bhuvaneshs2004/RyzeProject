@@ -1,0 +1,15 @@
+@import "../Styles/Hero.css";
+.BrandOuter {
+  background: linear-gradient(
+      to bottom,
+      var(--bg-body-rgba) 0%,
+      var(--bg-body-alt) 40%,
+      var(--bg-body-rgba) 100%
+    ),
+    linear-gradient(
+      to top,
+      var(--bg-body-alt) 0%,
+      var(--bg-body-rgba) 100%
+    );
+    
+}

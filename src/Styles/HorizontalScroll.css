@@ -1,0 +1,390 @@
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root {
+  --primary: #63e;
+  --white: #ffffff;
+  --black: #000000;
+  --gray: #9ca3af;
+  --orange: #ff7a00;
+  --border: rgba(255, 255, 255, 0.08);
+
+  --font-display: "DM Sans", sans-serif;
+}
+
+/* =========================================================
+   BASE
+========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #050505;
+  color: white;
+  font-family: var(--font-display);
+  overflow-x: hidden;
+}
+
+.showcase {
+  overflow: hidden;
+}
+
+/* =========================================================
+   MARQUEE
+========================================================= */
+
+.showcase-marquee {
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+  padding: 12px 0;
+}
+
+.showcase-marquee-track {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee-rev 15s linear infinite;
+  font-size: clamp(60px, 10vw, 110px);
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.07);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+@keyframes marquee-rev {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* =========================================================
+   HORIZONTAL SCROLL WRAPPER
+========================================================= */
+
+.showcase-outer {
+  position: relative;
+  width: 100%;
+}
+
+.showcase-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  padding: 20px;
+}
+
+.showcase-projects {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+  will-change: transform;
+}
+
+.showcase-panel {
+  min-width: 100vw;
+  width: 100vw;
+  height: 100vh;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+/* =========================================================
+   PROJECT CARD
+========================================================= */
+
+.project-card {
+  width: 100%;
+  max-width: 1100px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.7s ease;
+}
+
+.project-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   MEDIA
+========================================================= */
+
+.project-media {
+  margin-bottom: 24px;
+}
+
+.project-preview {
+  width: 100%;
+  height: 500px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* =========================================================
+   APP / PERSON
+========================================================= */
+
+.proj-person {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.person-silhouette {
+  width: 200px;
+  height: 280px;
+  background: linear-gradient(180deg, #444 0%, #222 100%);
+  clip-path: ellipse(60% 50% at 50% 100%);
+  position: absolute;
+  bottom: 0;
+}
+
+.proj-app {
+  width: 80%;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.app-bar {
+  height: 28px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+}
+
+.app-row {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+.app-row.short {
+  width: 60%;
+}
+
+/* =========================================================
+   CTA BUTTON
+========================================================= */
+
+.project-know-more {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 24px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+
+  color: white;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+
+  transition: 0.25s;
+}
+
+.project-know-more:hover {
+  background: white;
+  color: black;
+}
+
+.cta-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+/* =========================================================
+   INFO
+========================================================= */
+
+.project-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  width: 100%;
+}
+
+.project-meta-left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.project-name {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.project-type-label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--gray);
+}
+
+.project-type-label strong {
+  color: white;
+}
+
+.project-meta-right {
+  display: flex;
+  gap: 12px;
+  max-width: 320px;
+}
+
+.project-year {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gray);
+}
+
+.project-dash {
+  color: var(--orange);
+}
+
+.project-desc {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--gray);
+}
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 768px) {
+  .showcase-sticky {
+    padding: 14px;
+  }
+
+  .showcase-panel {
+    padding: 0 12px;
+  }
+
+  .project-preview {
+    height: 320px;
+  }
+
+  .project-info {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .project-meta-right {
+    max-width: 100%;
+  }
+
+  .project-name {
+    font-size: 20px;
+  }
+
+  .person-silhouette {
+    width: 160px;
+    height: 220px;
+  }
+
+  .showcase-marquee-track {
+    font-size: clamp(40px, 8vw, 70px);
+  }
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+  .showcase-sticky {
+    padding: 12px;
+  }
+
+  .showcase-panel {
+    padding: 0 10px;
+  }
+
+  .project-preview {
+    height: 240px;
+    border-radius: 10px;
+  }
+
+  .project-name {
+    font-size: 18px;
+  }
+
+  .project-year {
+    font-size: 12px;
+  }
+
+  .project-desc {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .project-know-more {
+    padding: 8px 18px;
+    font-size: 9px;
+  }
+
+  .person-silhouette {
+    width: 130px;
+    height: 180px;
+  }
+
+  .proj-app {
+    width: 90%;
+    padding: 12px;
+  }
+
+  .app-bar {
+    height: 22px;
+  }
+
+  .app-row {
+    height: 6px;
+  }
+
+  .showcase-marquee-track {
+    font-size: clamp(28px, 7vw, 50px);
+  }
+}

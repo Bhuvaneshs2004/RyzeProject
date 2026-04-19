@@ -1,0 +1,114 @@
+/* Testimonial.css */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.testimonial-section {
+  min-height: 100vh;
+  width: 100%;
+  padding: 60px 10%;
+  text-align: center;
+  border-radius: 40px;
+background: radial-gradient(
+  120% 120% at 50% 100%,
+  transparent 50%,
+  #63e 70%,
+  #fff 100%
+);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.testimonial-title {
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin-bottom: 40px;
+  color: #ffffff;
+}
+
+.testimonial-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: 100%;
+  max-width: 1100px;
+}
+
+.testimonial-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-radius: 20px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(139, 92, 246, 0.55);
+}
+
+.testimonial-image {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+  border: 2px solid rgba(139, 92, 246, 0.4);
+  object-fit: cover;
+}
+
+.testimonial-message {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  flex: 1;
+}
+
+.testimonial-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.testimonial-role {
+  font-size: 13px;
+  color: rgba(139, 92, 246, 0.85);
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .testimonial-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .testimonial-section {
+    padding: 50px 6%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 580px) {
+  .testimonial-container {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonial-section {
+    padding: 40px 5%;
+    border-radius: 20px;
+  }
+
+  .testimonial-title {
+    font-size: 1.6rem;
+    margin-bottom: 28px;
+  }
+}
